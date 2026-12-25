@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>Embervale — Lanterns of the Nine Roads</title>
+<style>
+  html,body{margin:0;height:100%;background:#0b1020;overflow:hidden;font-family:Georgia,'Times New Roman',serif;
+    touch-action:none;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent;
+    overscroll-behavior:none;position:fixed;inset:0}
+  #game{display:block;width:100vw;height:100dvh;cursor:crosshair;touch-action:none}
+
+  /* ---- touch controls (shown only on touch devices, toggled by main.js) ---- */
+  #touchUI{display:none}
+  body.touch #touchUI{display:block}
+  #stick{position:fixed;z-index:10;touch-action:none;border-radius:50%;
+    left:calc(20px + env(safe-area-inset-left));bottom:calc(20px + env(safe-area-inset-bottom));
+    width:132px;height:132px;background:rgba(16,22,38,.32);
+    border:2px solid rgba(255,209,102,.45);box-shadow:inset 0 0 24px rgba(0,0,0,.35)}
+  #stick::before,#stick::after{content:"";position:absolute;background:rgba(255,233,168,.18)}
+  #stick::before{left:50%;top:8px;bottom:8px;width:2px;margin-left:-1px}
+  #stick::after{top:50%;left:8px;right:8px;height:2px;margin-top:-1px}
+  #knob{position:absolute;left:50%;top:50%;width:58px;height:58px;margin:-29px 0 0 -29px;border-radius:50%;
+    background:radial-gradient(circle at 35% 30%,rgba(255,233,168,.85),rgba(217,164,65,.55));
+    border:2px solid rgba(255,209,102,.8);box-shadow:0 4px 14px rgba(0,0,0,.45);pointer-events:none}
+  .tbtn{position:fixed;z-index:10;touch-action:none;border-radius:50%;display:flex;flex-direction:column;
+    align-items:center;justify-content:center;color:#fff7e6;background:rgba(16,22,38,.42);
+    border:2px solid rgba(255,209,102,.55);box-shadow:0 4px 14px rgba(0,0,0,.4);
+    font-family:Georgia,serif;line-height:1.05;text-shadow:0 1px 3px rgba(0,0,0,.7)}
+  .tbtn small{font-size:10px;letter-spacing:.08em;color:#ffe9a8}
+  .tbtn.pressed{background:rgba(255,209,102,.55);transform:scale(.92)}
+  #btn-attack{right:calc(22px + env(safe-area-inset-right));bottom:calc(22px + env(safe-area-inset-bottom));
+    width:92px;height:92px;font-size:34px}
+  #btn-interact{right:calc(130px + env(safe-area-inset-right));bottom:calc(18px + env(safe-area-inset-bottom));
+    width:66px;height:66px;font-size:24px;font-weight:700}
+  #btn-mount{right:calc(34px + env(safe-area-inset-right));bottom:calc(132px + env(safe-area-inset-bottom));
+    width:66px;height:66px;font-size:27px}
+  #btn-map{right:calc(122px + env(safe-area-inset-right));bottom:calc(104px + env(safe-area-inset-bottom));
+    width:58px;height:58px;font-size:23px}
+
+  /* ---- portrait phones: fully playable upright, controls hug the corners ---- */
+  @media (orientation: portrait) {
+    #stick{width:124px;height:124px;
+      left:calc(14px + env(safe-area-inset-left));bottom:calc(16px + env(safe-area-inset-bottom))}
+    #knob{width:54px;height:54px;margin:-27px 0 0 -27px}
+    #btn-attack{width:88px;height:88px;font-size:32px;
+      right:calc(16px + env(safe-area-inset-right));bottom:calc(18px + env(safe-area-inset-bottom))}
+    #btn-interact{width:64px;height:64px;
+      right:calc(118px + env(safe-area-inset-right));bottom:calc(14px + env(safe-area-inset-bottom))}
+    #btn-mount{width:64px;height:64px;
+      right:calc(26px + env(safe-area-inset-right));bottom:calc(124px + env(safe-area-inset-bottom))}
+    #btn-map{width:56px;height:56px;
+      right:calc(112px + env(safe-area-inset-right));bottom:calc(98px + env(safe-area-inset-bottom))}
+  }
+</style>
+</head>
+<body>
+<canvas id="game" width="1280" height="800"></canvas>
+
+<div id="touchUI" aria-hidden="true">
+  <div id="stick"><div id="knob"></div></div>
+  <div class="tbtn" id="btn-attack">⚔<small>ATTACK</small></div>
+  <div class="tbtn" id="btn-interact">E<small>TALK</small></div>
+  <div class="tbtn" id="btn-mount">🐴<small>RIDE</small></div>
+  <div class="tbtn" id="btn-map">🗺<small>MAP</small></div>
+</div>
+
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
